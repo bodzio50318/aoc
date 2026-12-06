@@ -87,7 +87,7 @@ for (let command of input) {
 
 
 // const combinations: number[][] = []
-// const n = commands.length;
+const n = commands.length;
 
 // for (let i = 0; i < n; i++) {
 //     combinations.push([i]);
@@ -142,16 +142,16 @@ console.log(totalResult)
 // console.log(totalResult)
 
 
-// function executeCombination(combination: number[], commandList: Command[]): number {
-//     let tempResult = 0;
-//     for (let commandIndex of combination) {
-//         const command = commandList.at(commandIndex);
-//         if (command === undefined) {
-//             throw ("Illegal state")
-//         }
-//         tempResult = command.execute(tempResult);
-//     }
-//     return tempResult
-// }
+function executeCombination(combination: number[], commandList: Command[]): number {
+    let tempResult = 0;
+    for (let commandIndex of combination) {
+        const command = commandList.at(commandIndex);
+        if (command === undefined) {
+            throw ("Illegal state")
+        }
+        tempResult = command.execute(tempResult);
+    }
+    return tempResult
+}
 
 
