@@ -4,6 +4,8 @@
         "module": "NodeNext",
         "moduleResolution": "NodeNext",
         "types": ["node"],
+        "allowImportingTsExtensions": true,
+        "noEmit": true,
         "strict": true
     }
 }
