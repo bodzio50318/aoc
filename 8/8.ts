@@ -14,36 +14,75 @@ function main(): void {
     let start = parseInt(input[1].split(":")[1].trim())
     const length = parseInt(input[2].split(":")[1].trim())
 
-    console.log(seed)
-    console.log(start)
-    console.log(length)
+    // console.log(seed)
+    // console.log(start)
+    // console.log(length)
 
-    start = start + 100000000000000
+    start = start + 100000000000000-1
     const minimalBaseLength = start + length
-    const passwordBase = geeneratePasswordBase(seed, minimalBaseLength)
-    console.log(passwordBase)
-    const password = passwordBase.substring(start - 1, start + length - 1)
-    console.log(password)
+
+    let pass = new String()
+    for(let i=start;i<start+length;i++){
+        pass=pass+findFromSeed(seed,i)
+    }
+    console.log(pass)
 }
 
 if (import.meta.main) {
     main();
 }
 
-function executeNth(input: string, n: number): string {
-    const change = input.substring(n - 1, 2 * n - 1)
-    return input + change.split('').reverse().join('')
-}
-
-function geeneratePasswordBase(seed: string, length: number) {
-    let currentBase = seed
-    let step = 1
-    while (currentBase.length < length) {
-        currentBase = executeNth(currentBase, step)
-        step++
+function findFromSeed(seed: string, position: number): string {
+    let currentPosition = position
+    while (currentPosition >= seed.length) {
+        currentPosition = findSourcePosition(seed.length, currentPosition)
     }
-    return currentBase
+    const result = seed.at(currentPosition)
+    if (result === undefined) throw ("Illegal")
+    return result
+}
+
+function findSourcePosition(seedLength: number, position: number): number {
+    const step = findStep(seedLength, position + 1)
+    const lengthBefore = getLengthAfterStep(seedLength, step - 1)
+    const lengthAfter = getLengthAfterStep(seedLength, step)
+
+    const sourceEnd = (step - 1) + (step - 1); // 6
+    const offset = position - lengthBefore;  // 1
+
+    console.log(sourceEnd - offset)
+    return sourceEnd - offset;
 }
 
 
+function getLengthAfterStep(
+    seedLength: number,
+    step: number
+): number {
+    return seedLength + step * (step + 1) / 2;
+}
+
+
+function findStep(
+    seedLength: number,
+    position: number
+): number {
+    let low = 0
+    let high = 100000000000000
+    let step = Math.floor(high / 2)
+    while (low < high) {
+        const step = Math.floor((low + high) / 2);
+        const currentLenght = getLengthAfterStep(seedLength, step)
+
+
+        if (currentLenght >= position) {
+            high = step
+        } else {
+            low = step + 1
+        }
+
+
+    }
+    return high
+}
 
