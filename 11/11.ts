@@ -9,6 +9,9 @@ type Command = {
     logic: number
     logicValue: number
 }
+type Counter = {
+    value: number
+}
 let mainPorgram: Command[]
 function main(): void {
 
@@ -30,22 +33,19 @@ if (import.meta.main) {
 }
 
 function findNumberOfstarts(program: Command[], target: number = 2026): number {
-    let results:Set<number> = new Set()
+    let counter = { value: 0 }
 
-    revreseCommand([...program], target, results)
+    revreseCommand([...program], target, counter)
 
-    console.log(results)
+    console.log(counter)
 
-    return results.size
+    return counter.value
 }
 
-function revreseCommand(program: Command[], target: number, result: Set<number>) {
+function revreseCommand(program: Command[], target: number, result: Counter) {
 
     if (program.length == 0) {
-        const test = run([...mainPorgram], target)
-        if (test === 2026) {
-            result.add(target)
-        }
+        result.value++
         return
     }
 
@@ -62,18 +62,26 @@ function revreseCommand(program: Command[], target: number, result: Set<number>)
         }
         else throw ("Illegal")
     } else {
-        revreseCommand([...program], target, result)
-        if (currComand.type === "add") {
-            const acc = target - currComand.value
-            revreseCommand([...program], acc, result)
-        } else if (currComand.type === "minus") {
-            const acc = currComand.value - target
-            revreseCommand([...program], acc, result)
+        // Candidate 1: skipped instruction
+        if (executeCommand(currComand, target) === target) {
+            revreseCommand([...program], target, result);
         }
-        else throw ("Illegal")
-    }
 
+        // Candidate 2: reversed instruction
+        let acc: number;
 
+        if (currComand.type === "add") {
+            acc = target - currComand.value;
+        } else if (currComand.type === "minus") {
+            acc = currComand.value - target;
+        } else {
+            throw new Error("Illegal");
+        }
+
+        if (acc !== target && executeCommand(currComand, acc) === target) {
+            revreseCommand([...program], acc, result);
+        }
+    }  
 }
 
 
